@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">>
+    <title>Contact</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>About Lucas Snow</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="#">Photo</a>
+            <a href="#">Guide</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 40px;
+            }
+
+            form {
+                max-width: 400px;
+            }
+
+            input, textarea {
+                width: 100%;
+                padding: 10px;
+                margin: 8px 0 15px;
+                box-sizing: border-box;
+            }
+
+            button {
+                padding: 10px 20px;
+                background-color: #333;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+        </style>
+</head>
+
+<body>
+
+    <h1>Contact Us</h1>
+
+    <form id="contactForm">
+
+        <!-- Name -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"
+               placeholder="Enter your name" required minlength="2">
+
+        <!-- Email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email" required>
+
+        <!-- Phone Number -->
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="+353 87 123 4567" required>
+
+        <!-- Message -->
+        <label for="message">Message:</label>
+        <textarea id="message" name="message"
+                  placeholder="Write your message"
+                  rows="5" required minlength="10"></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <script>
+
+        // JavaScript validation for phone number
+        const phone = document.getElementById("phone");
+
+        phone.addEventListener("input", function() {
+
+            const phoneNumber = phone.value;
+            const digits = phoneNumber.replace(/\D/g, "");
+
+            if (digits.length < 7 || digits.length > 15) 
+            {
+                phone.setCustomValidity("Phone number must contain 7-15 digits.");
+            } 
+            else 
+            {
+                phone.setCustomValidity("");
+            }
+
+        });
+
+        // Form submission
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            alert("Your form has been submitted successfully!");
+
+        });
+
+    </script>
+
+        
+    </main>
+
+</body>
+</html>
